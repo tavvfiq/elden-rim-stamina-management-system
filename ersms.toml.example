@@ -1,0 +1,46 @@
+# Copy to: Data/SKSE/Plugins/ersms/ersms.toml
+
+debug_log = false
+
+damaged_stamina_regen_delay = 0.75
+combat_stamina_regen_rate_mult = 1.0
+
+force_player_stamina_rate = true
+player_stamina_rate = 18.0
+
+# Player only: zero HealRateMult + CombatHealthRegenMultiply / MagickaRateMult bases each tick; restore when turned off.
+disable_player_health_regen = false
+disable_player_magicka_regen = false
+
+block_pause_enabled = true
+
+# §2.1 — OOC: zero sprint GMST. In combat: restore cached weights. §4.1 — zero sprint when stamina depleted.
+# Debug: ERSMS.log lines "sprint GMST combat|zero".
+infinite_ooc_sprint = true
+
+bow_drain_enabled = true
+bow_drain_per_second = 3.0
+
+jump_cost_enabled = true
+jump_stamina_cost = 10.0
+
+# Listen for SKSE messages (type ERM1 fourcc) with payload float = stamina cost.
+dodge_messaging_enabled = true
+
+# §3 — melee swing stamina (SKSE ActionEvent). Dual-wield: sum both melee weapon weights.
+weighted_attack_costs = true
+zero_power_attack_stamina_penalty_gmst = true
+attack_light_base = 8.0
+attack_light_weight_mult = 1.0
+attack_power_base = 15.0
+attack_power_weight_mult = 1.5
+
+# §4.1 — at/below this stamina, sprint uses zero GMST drain (even in combat).
+exhausted_stamina_epsilon = 0.05
+
+# Elden-style exhaustion: cannot start attack/block/sprint/shout; jump stays allowed and costs no stamina here.
+# Dodge mods that do not use these handlers may still roll; see dodge_messaging integration.
+exhausted_action_lock_enabled = true
+
+# §4.2 — blocked hit while blocking and stamina depleted → NotifyAnimationGraph (best-effort).
+guard_break_enabled = true
